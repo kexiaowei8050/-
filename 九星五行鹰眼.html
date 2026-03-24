@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>球场鹰眼 · 周易五行预测（稳定版）</title>
+    <!-- Font Awesome 5 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 使用柔和的字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Serif SC', sans-serif;
+            background: linear-gradient(145deg, #f0f7ea 0%, #dae8d5 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #1e2e1c;
+        }
+
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 25px 50px -8px rgba(0, 40, 0, 0.35), inset 0 0 0 1px rgba(255, 245, 215, 0.6);
+            padding: 2.2rem 2rem;
+            border: 1px solid #c0d6b3;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: #1d4d1d;
+            border-bottom: 3px solid #b5946b;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.8rem;
+            text-shadow: 2px 2px 0 #f3efd2;
+        }
+
+        h1 i {
+            font-size: 2.2rem;
+            color: #c67a2b;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #3a5e3a;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            background: #e2ebd9;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            align-items: center;
+        }
+
+        .subhead span {
+            background: #2e4e2e;
+            color: #f9f2d9;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        .input-panel {
+            background: #f7fdf3;
+            border-radius: 32px;
+            padding: 1.8rem 1.8rem;
+            margin-bottom: 2.2rem;
+            box-shadow: inset 0 2px 6px rgba(30, 60, 20, 0.1), 0 8px 18px rgba(40, 70, 20, 0.15);
+            border: 1px solid #b9bb94;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            align-items: end;
+        }
+
+        .input-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .input-item label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #2b4f2b;
+            letter-spacing: 0.3px;
+        }
+
+        .input-item label i {
+            width: 1.6rem;
+            color: #b2742c;
+        }
+
+        .input-item input {
+            background: white;
+            border: 2px solid #cedfc1;
+            border-radius: 40px;
+            padding: 0.8rem 1.2rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .input-item input:focus {
+            border-color: #9b7b4f;
+            box-shadow: 0 0 0 3px rgba(170, 130, 50, 0.25);
+        }
+
+        .btn-predict {
+            background: #2a6230;
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            padding: 0.8rem 2.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: 0.15s;
+            box-shadow: 0 12px 0 #153d18, 0 5px 18px #0f2d10;
+            border: 1px solid #9eb67b;
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+
+        .btn-predict:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #153d18, 0 5px 12px #0f2d10;
+        }
+
+        .result-area {
+            background: #f1f7ec;
+            border-radius: 36px;
+            padding: 2rem 1.8rem;
+            border: 2px solid #bba478;
+            box-shadow: inset 0 0 20px #fff8e0, 0 10px 18px #3f553f;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c4f2c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            border-left: 12px solid #c99f5e;
+            padding-left: 1rem;
+        }
+
+        .hawk-eye {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            background: #e3edd9;
+            border-radius: 28px;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px dashed #7d955b;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.5rem;
+        }
+
+        .tag-item {
+            background: #fcf9ea;
+            border-radius: 50px;
+            padding: 0.45rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 6px #c0b185;
+            border: 1px solid #dabb7c;
+            color: #2c3e1f;
+        }
+
+        .tag-item i {
+            margin-right: 8px;
+            color: #b1611e;
+        }
+
+        .capital-block {
+            background: #e1dccb;
+            border-radius: 24px;
+            padding: 1.2rem 1.6rem;
+            margin: 0.5rem 0 1.2rem 0;
+            border-left: 8px solid #a6561c;
+            font-style: italic;
+            box-shadow: 0 4px 6px #5e734e;
+        }
+
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .yijing-box {
+            flex: 2;
+            min-width: 260px;
+            background: #f4efdb;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 2px solid #baa263;
+        }
+
+        .prediction-box {
+            flex: 1;
+            min-width: 240px;
+            background: #d9d0b5;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 2px solid #8b6d3f;
+            text-align: center;
+        }
+
+        .htft-badge {
+            background: #1d421d;
+            color: #f9eec1;
+            padding: 0.8rem;
+            border-radius: 80px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0.8rem 0;
+            letter-spacing: 2px;
+        }
+
+        .score-big {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: #eddea4;
+            display: inline-block;
+            padding: 0.2rem 1.4rem;
+            border-radius: 80px;
+            border: 3px solid #866633;
+            margin: 0.2rem 0;
+        }
+
+        .goals-rec {
+            font-size: 1.7rem;
+            background: #222;
+            color: #fad974;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .splitter {
+            height: 2px;
+            background: linear-gradient(to right, #c8b181, transparent);
+            margin: 1.2rem 0;
+        }
+
+        .footnote-new {
+            background: #a8431d;
+            color: #fef7d4;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .small-print {
+            font-size: 0.9rem;
+            color: #2a452a;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>
+        <i class="fas fa-dragon"></i> 球场鹰眼·周易演盘
+        <i class="fas fa-meteor"></i>
+    </h1>
+    <div class="subhead">
+        <span><i class="fas fa-coins"></i> 资本解构 · K线博弈</span>
+        <span><i class="fas fa-yin-yang"></i> 五行八卦九星</span>
+        <span><i class="fas fa-people-arrows"></i> 人情世故 · 地理对立</span>
+    </div>
+
+    <!-- 输入面板 -->
+    <div class="input-panel">
+        <div class="grid-4">
+            <div class="input-item">
+                <label><i class="fas fa-trophy"></i> 联赛名称</label>
+                <input type="text" id="league" placeholder="例: 英超 / 西甲" value="英超">
+            </div>
+            <div class="input-item">
+                <label><i class="fas fa-flag"></i> 主队</label>
+                <input type="text" id="home" placeholder="曼彻斯特联" value="利物浦">
+            </div>
+            <div class="input-item">
+                <label><i class="fas fa-flag"></i> 客队</label>
+                <input type="text" id="away" placeholder="曼彻斯特城" value="曼城">
+            </div>
+            <div class="input-item">
+                <label><i class="fas fa-calendar-alt"></i> 比赛时间</label>
+                <input type="datetime-local" id="matchTime" value="2025-04-12T19:30">
+            </div>
+        </div>
+        <button class="btn-predict" id="predictBtn"><i class="fas fa-eye"></i> 鹰眼启卦·深挖资本 <i class="fas fa-chart-line"></i></button>
+    </div>
+
+    <!-- 结果展示区 -->
+    <div class="result-area" id="resultArea">
+        <!-- 动态由JS填充 -->
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- 工具函数：基于输入的稳定种子（不再加入毫秒） ----------
+        function getStableSeed(league, home, away, datetime) {
+            let str = league + home + away + datetime;  // 仅基于输入，保证相同输入相同种子
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash |= 0; // 转32位整数
+            }
+            return Math.abs(hash);
+        }
+
+        // 根据种子返回 [0,max) 的随机数
+        function seededRandom(seed, max = 1) {
+            let x = Math.sin(seed++) * 10000;
+            return (x - Math.floor(x)) * max;
+        }
+
+        // ---------- 生成分析 ----------
+        function generateReport(league, home, away, datetime) {
+            const seedBase = getStableSeed(league, home, away, datetime);
+            let seed = seedBase;
+
+            // ----- 1. 半全场随机 (0-8) -----
+            const htftOptions = ["胜-胜", "胜-平", "胜-负", "平-胜", "平-平", "平-负", "负-胜", "负-平", "负-负"];
+            const htftIndex = Math.floor(seededRandom(seed++, htftOptions.length));
+            const htft = htftOptions[htftIndex];
+
+            // ----- 2. 比分池 (根据半全场返回两个比分) -----
+            const scorePools = {
+                "胜-胜": ["2-0", "3-1", "1-0", "2-1"],
+                "胜-平": ["1-1", "2-2", "3-3", "0-0"],
+                "胜-负": ["1-2", "2-3", "1-3", "0-2"],      // 半场主胜最后客胜
+                "平-胜": ["1-0", "2-1", "3-1", "2-0"],
+                "平-平": ["1-1", "0-0", "2-2", "3-3"],
+                "平-负": ["0-1", "1-2", "0-2", "1-3"],
+                "负-胜": ["2-1", "3-2", "1-0", "2-0"],      // 半场客胜，主队逆转
+                "负-平": ["1-1", "2-2", "0-0", "3-3"],
+                "负-负": ["0-1", "0-2", "1-2", "1-3"]
+            };
+            let pool = scorePools[htft] || ["1-1", "2-1"];
+            let idx1 = Math.floor(seededRandom(seed++, pool.length));
+            let idx2 = Math.floor(seededRandom(seed+10, pool.length));
+            while (idx2 === idx1 && pool.length > 1) idx2 = (idx2+1) % pool.length;  // 避免重复
+            const score1 = pool[idx1];
+            const score2 = pool[idx2];
+
+            // 进球数推荐 (根据比分总进球范围)
+            const goalsOptions = ["1-2球", "2-3球", "3-4球", "2-4球", "1-3球", "0-1球"];
+            const goalIdx = Math.floor(seededRandom(seed+5, goalsOptions.length));
+            const goalsRec = goalsOptions[goalIdx];
+
+            // ----- 3. 五行、九星、卦象 -----
+            const fiveElements = ["木", "火", "土", "金", "水"];
+            const homeElem = fiveElements[home.length % 5];
+            const awayElem = fiveElements[away.length % 5];
+            const allGua = ["乾为天", "坤为地", "水雷屯", "山水蒙", "水天需", "天水讼", "地水师", "水地比", "风天小畜", "天泽履", "地天泰", "天地否", "天火同人", "火天大有", "地山谦", "雷地豫", "泽雷随", "山风蛊", "地泽临", "风地观", "火雷噬嗑", "山火贲", "山地剥", "地雷复", "天雷无妄", "山天大畜", "山雷颐", "泽风大过", "坎为水", "离为火", "泽山咸", "雷风恒", "天山遁", "雷天大壮", "火地晋", "地火明夷", "风火家人", "火泽睽", "水山蹇", "雷水解", "山泽损", "风雷益", "泽天夬", "天风姤", "泽地萃", "地风升", "泽水困", "水风井", "泽火革", "火风鼎", "震为雷", "艮为山", "风山渐", "雷泽归妹", "雷火丰", "火山旅", "巽为风", "兑为泽", "风水涣", "水泽节", "风泽中孚", "雷山小过", "水火既济", "火水未济"];
+            const gua = allGua[Math.floor(seededRandom(seed+12, allGua.length))];
+            const nineStar = ["一白贪狼", "二黑巨门", "三碧禄存", "四绿文曲", "五黄廉贞", "六白武曲", "七赤破军", "八白左辅", "九紫右弼"];
+            const star = nineStar[Math.floor(seededRandom(seed+18, nineStar.length))];
+
+            // 五行生克描述
+            let shengke = "";
+            if (homeElem === awayElem) shengke = "比和，势均力敌";
+            else if ((homeElem==="木"&&awayElem==="土")||(homeElem==="火"&&awayElem==="金")||(homeElem==="土"&&awayElem==="水")||(homeElem==="金"&&awayElem==="木")||(homeElem==="水"&&awayElem==="火")) shengke = "主队克客队，占上风";
+            else shengke = "客队反克主队，客场有利";
+
+            // ----- 4. 资本标签 & 鹰眼维度 (模拟文本) -----
+            const capitalTags = [
+                "石油资本增持", "对冲基金建仓", "股权质押风险", "SPAC合并传闻", "私募债展期", "体育基金减持", "加密货币赞助", "主权财富基金关注"
+            ];
+            const kline = ["📈 三连阳 状态火热", "📉 两连阴 后防不稳", "📊 K线高位十字星", "⚡ 均线多头排列", "🌀 成交量异常放大", "🔻 盘口资金流出"];
+            const coreAppeal = ["争夺欧冠席位", "保级生死战", "德比荣誉", "争夺榜首", "避免降级", "欧联资格", "复仇之战", "记录延续"];
+            const injury = ["主力前锋伤疑", "后防核心停赛", "中场发动机缺阵", "门将伤愈复出", "队长红牌停摆", "无重大伤病", "三线主力轮休"];
+            const geo = ["同城德比·地理对立", "国家德比·历史宿怨", "地区冲突·政治隐喻", "两座城市世仇", "相隔200公里德比"];
+            const coach = ["师徒对决", "曾执教客队", "老乡情谊", "昔日队友", "教练协会密友", "打法同门师出"];
+            const history = ["近6次交锋全部分胜负", "主场龙对阵客场虫", "历史宿怨火药味浓", "上赛季冲突三人染红", "百年恩怨"];
+            const capitalDeep = ["幕后财团通过离岸公司注资，近期可能换帅", "大股东抵押股份融资买人，士气大振", "私募基金要求套现主力，更衣室不稳", "资本运作欲促成转会窗口豪购", "沙特公共基金介入，传闻不断"];
+
+            // 随机选2-3个标签组合
+            function pickTwo(arr, seedInc) {
+                let i1 = Math.floor(seededRandom(seed+seedInc, arr.length));
+                let i2 = Math.floor(seededRandom(seed+seedInc+3, arr.length));
+                if (i2 === i1) i2 = (i2+1)%arr.length;
+                return arr[i1] + " / " + arr[i2];
+            }
+
+            const capTag = pickTwo(capitalTags, 30);
+            const klineStr = pickTwo(kline, 35);
+            const coreStr = pickTwo(coreAppeal, 40);
+            const injuryStr = pickTwo(injury, 45);
+            const geoStr = pickTwo(geo, 50);
+            const coachStr = pickTwo(coach, 55);
+            const historyStr = pickTwo(history, 60);
+            const capitalDeepStr = capitalDeep[Math.floor(seededRandom(seed+65, capitalDeep.length))];
+
+            // 昨天新增地理对立、教练人脉、历史宿怨 强调
+            const yesterdayNew = `【昨日新增观点】地理对立：${geoStr}；教练人脉：${coachStr}；历史宿怨：${historyStr}。`;
+
+            // 拼接HTML结构
+            return `
+                <!-- 鹰眼基本面区块 -->
+                <div class="hawk-eye">
+                    <div style="width:100%;">
+                        <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+                            <h3 class="section-title"><i class="fas fa-binoculars"></i> 球场鹰眼 · 资本解构</h3>
+                            <span class="footnote-new"><i class="fas fa-newspaper"></i> 昨日新增: 地理/人脉/宿怨</span>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tag-item"><i class="fas fa-tags"></i> 资本标签: ${capTag}</span>
+                            <span class="tag-item"><i class="fas fa-chart-line"></i> 近期K线: ${klineStr}</span>
+                            <span class="tag-item"><i class="fas fa-bullseye"></i> 核心诉求: ${coreStr}</span>
+                            <span class="tag-item"><i class="fas fa-notes-medical"></i> 伤病/停赛: ${injuryStr}</span>
+                            <span class="tag-item"><i class="fas fa-map-marked-alt"></i> 地理对立: ${geoStr}</span>
+                            <span class="tag-item"><i class="fas fa-handshake"></i> 教练人脉: ${coachStr}</span>
+                            <span class="tag-item"><i class="fas fa-skull-crossbones"></i> 历史宿怨: ${historyStr}</span>
+                        </div>
+                        <div class="capital-block">
+                            <i class="fas fa-regular fa-building"></i> <strong>深挖资本运作：</strong> ${capitalDeepStr}。结合盘口异动，大资金流向与${coreStr}产生共振，庄家意图暗合五行之${homeElem}${awayElem}生克。
+                        </div>
+                        <div class="small-print"><i class="fas fa-clock"></i> 昨日新增观点已纳入鹰眼数据库：${yesterdayNew}</div>
+                    </div>
+                </div>
+                <!-- 周易 + 预测 双栏 -->
+                <div class="flex-row">
+                    <div class="yijing-box">
+                        <h3 style="display:flex; gap:6px;"><i class="fas fa-mountain"></i> 周易·五行·九星推演</h3>
+                        <div style="background:#cbae79; height:2px; width:80px; margin:6px 0 16px;"></div>
+                        <p><strong>起卦：</strong>🜁 本卦 ${gua} ｜ 变爻 ${Math.floor(seededRandom(seed+70,6))+1} 爻动</p>
+                        <p><strong>五行：</strong>主队【${homeElem}】 vs 客队【${awayElem}】 — ${shengke}</p>
+                        <p><strong>九星：</strong>${star} 临宫，${star.includes("白")?"吉星高照":star.includes("五")?"大凶":"平星"}，与月令${["相生","相克","相刑"][Math.floor(seededRandom(seed+80,3))]}</p>
+                        <p><strong>天干地支：</strong>乙巳年 庚辰月 丁亥日 庚戌时，卦气偏${["阳","阴","中和"][Math.floor(seededRandom(seed+90,3))]}</p>
+                        <p><i class="fas fa-feather"></i> 鹰眼玄学融合：${home}属${homeElem}，${away}属${awayElem}，${star}飞临，与资本${["暗合","相冲","相害"][Math.floor(seededRandom(seed+100,3))]}</p>
+                    </div>
+                    <div class="prediction-box">
+                        <h3><i class="fas fa-flag-checkered"></i> 终极预测</h3>
+                        <div class="htft-badge">${htft}</div>
+                        <div style="font-size:1.2rem; opacity:0.8;">半全场</div>
+                        <div style="margin: 1rem 0 0.5rem;">
+                            <span class="score-big">${score1}</span>  or  <span class="score-big">${score2}</span>
+                        </div>
+                        <div style="font-size:1rem; margin-bottom: 12px;">比分推荐</div>
+                        <div class="goals-rec"><i class="fas fa-futbol"></i> ${goalsRec}</div>
+                        <div style="margin-top:12px;">总进球数推荐</div>
+                        <div class="splitter"></div>
+                        <p style="font-size:0.9rem;"><i class="fas fa-chart-pie"></i> 结合资本K线、五行动态，模型偏向${htft}格局，关注${geoStr}引发的情绪波动。</p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; background: #3d5e3d; color:#eee8cc; border-radius: 40px; padding: 12px 22px; text-align:center;">
+                    <i class="fas fa-scale-balanced"></i> 综合评级：${["资本运作深度介入","人情味浓烈","玄学指向明确","鹰眼高亮"][Math.floor(seededRandom(seed+110,4))]} · 建议关注临场变盘
+                </div>
+            `;
+        }
+
+        // 绑定事件 & 初始渲染
+        const leagueInp = document.getElementById('league');
+        const homeInp = document.getElementById('home');
+        const awayInp = document.getElementById('away');
+        const timeInp = document.getElementById('matchTime');
+        const predictBtn = document.getElementById('predictBtn');
+        const resultDiv = document.getElementById('resultArea');
+
+        function updatePrediction() {
+            const league = leagueInp.value.trim() || "未知联赛";
+            const home = homeInp.value.trim() || "主队";
+            const away = awayInp.value.trim() || "客队";
+            let datetime = timeInp.value || "2025-04-12T19:30";
+            if (!datetime) datetime = new Date().toISOString().slice(0,16);
+            resultDiv.innerHTML = generateReport(league, home, away, datetime);
+        }
+
+        predictBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            updatePrediction();
+        });
+
+        // 页面加载时自动预测一次
+        window.addEventListener('load', () => {
+            updatePrediction();
+        });
+    })();
+</script>
+<!-- 注：所有预测均为基于输入特征的趣味推演，不构成真实投注建议。相同输入将产生相同结果，微调比赛时间可获得不同推演。 -->
+</body>
+</html>
